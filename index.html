@@ -146,9 +146,13 @@ button{font:inherit;color:inherit}
 .talk-stage{position:absolute;inset:0;z-index:1;display:grid;place-items:center;perspective:1000px}
 .talk-phone{width:min(380px,72vw);transform-origin:50% 58%;transform-style:preserve-3d}
 .talk-phone .phone{width:100%}
-.talk-phone #talkScreenVideo{object-fit:contain;z-index:1}
+.talk-phone #talkScreenVideo{object-fit:cover;z-index:1}
+.talk-phone .phone{aspect-ratio:auto;height:auto}
+.talk-phone .screen{height:auto;aspect-ratio:9/16}
 .talk-phone .scr-blur{position:absolute;inset:-8%;z-index:0;background:url(cel3_poster.jpg) center/cover;filter:blur(18px) saturate(1.1) brightness(.96);transform:scale(1.12)}
 .spin .scr-video{object-fit:cover;z-index:1}
+.spin .phone{aspect-ratio:auto;height:auto}
+.spin .screen{height:auto;aspect-ratio:9/16}
 .talk .big{font-family:var(--body);font-size:clamp(1.3rem,2.3vw,1.85rem);line-height:1.22;letter-spacing:-.02em;font-weight:400}
 .talk .big b{font-weight:600}
 .talk .scr-body{justify-content:flex-start;padding:70px 26px 0;gap:22px}
@@ -440,7 +444,7 @@ footer .cols{display:flex;gap:60px;flex-wrap:wrap}
     <div class="feat-copy">
       <div class="feat-txt" id="featTxt">
         <span class="mono sq" id="fEy">Marketing</span>
-        <h3 id="fH">Cuidamos do seu marketing pessoal e o da sua empresa.</h3>
+        <h3 id="fH">Cuidamos de marcas pessoais e empresariais.</h3>
         <p id="fP">Criamos a estratégia, os textos, copies e artes e programamos todas as suas redes sociais. Pelo nosso app, acompanhe os resultados em tempo real.</p>
       </div>
       <a class="pill" href="#contato">Saiba mais</a>
@@ -613,7 +617,7 @@ footer .cols{display:flex;gap:60px;flex-wrap:wrap}
 
   // Abas
   var tabsData=[
-    ['Marketing','Cuidamos do seu marketing pessoal e o da sua empresa.','Criamos a estratégia, os textos, copies e artes e programamos todas as suas redes sociais. Pelo nosso app, acompanhe os resultados em tempo real.'],
+    ['Marketing','Cuidamos de marcas pessoais e empresariais.','Criamos a estratégia, os textos, copies e artes e programamos todas as suas redes sociais. Pelo nosso app, acompanhe os resultados em tempo real.'],
     ['SaaS','Use nossas soluções para o seu marketing.','Estratégia, execução e relatórios para as suas equipes de marketing. Reduza em até 60% os custos com equipe e aumente a assertividade.'],
     ['Treinamentos','Treinamos e modernizamos seu setor de marketing com IA avançada.','Modernize sua comunicação e seu marketing digital com o que há de mais avançado em IA generativa e LLM. Construímos toda a estrutura e entregamos as ferramentas prontas pela nossa plataforma.']
   ];
