@@ -147,12 +147,8 @@ button{font:inherit;color:inherit}
 .talk-phone{width:min(380px,72vw);transform-origin:50% 58%;transform-style:preserve-3d}
 .talk-phone .phone{width:100%}
 .talk-phone #talkScreenVideo{object-fit:cover;z-index:1}
-.talk-phone .phone{aspect-ratio:auto;height:auto}
-.talk-phone .screen{height:auto;aspect-ratio:9/16}
 .talk-phone .scr-blur{position:absolute;inset:-8%;z-index:0;background:url(cel3_poster.jpg) center/cover;filter:blur(18px) saturate(1.1) brightness(.96);transform:scale(1.12)}
 .spin .scr-video{object-fit:cover;z-index:1}
-.spin .phone{aspect-ratio:auto;height:auto}
-.spin .screen{height:auto;aspect-ratio:9/16}
 .talk .big{font-family:var(--body);font-size:clamp(1.3rem,2.3vw,1.85rem);line-height:1.22;letter-spacing:-.02em;font-weight:400}
 .talk .big b{font-weight:600}
 .talk .scr-body{justify-content:flex-start;padding:70px 26px 0;gap:22px}
@@ -268,7 +264,10 @@ button{font:inherit;color:inherit}
 .sk p b{font-weight:600}
 .sk::before{content:"";position:absolute;inset:0;background:var(--g)}
 .sk::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(180deg,transparent,rgba(12,26,58,.65))}
-@media (max-width:640px){.skew .mono{padding-left:24px}.skew-stage{height:420px}}
+.skew-dots{display:flex;justify-content:center;gap:11px;margin-top:34px}
+.skew-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(24,49,104,.22);cursor:pointer;transition:background .3s,width .3s,border-radius .3s}
+.skew-dots button.on{width:26px;border-radius:5px;background:var(--ink)}
+@media (max-width:640px){.skew .mono{padding-left:24px}.skew-stage{height:420px}.skew-dots{margin-top:26px}}
 
 /* ---------- 10. Vídeos lado a lado ---------- */
 .vids{display:grid;justify-content:center;gap:8px;padding:8px}
@@ -474,6 +473,7 @@ footer .cols{display:flex;gap:60px;flex-wrap:wrap}
     <span class="mono sq">Diferenciais</span>
     <div class="skew-glow"></div>
     <div class="skew-stage" id="skew"></div>
+    <div class="skew-dots" id="skewDots"></div>
   </section>
 
   <!-- 11. Vídeos -->
@@ -602,7 +602,9 @@ footer .cols{display:flex;gap:60px;flex-wrap:wrap}
     ['<b>Metas em números.</b> Entregas e resultados previstos no contrato.','url(sk-metas.jpg) center/cover']
   ];
   var sk=$('#skew'), skEls=[], si=1;
-  sks.forEach(function(s,k){var d=document.createElement('div');d.className='sk';d.style.setProperty('--g',s[1]);d.innerHTML='<p>'+s[0]+'</p>';d.onclick=function(){si=k;placeSk()};sk.appendChild(d);skEls.push(d)});
+  sks.forEach(function(s,k){var d=document.createElement('div');d.className='sk';d.style.setProperty('--g',s[1]);d.innerHTML='<p>'+s[0]+'</p>';d.onclick=function(){si=k;placeSk();skRestart()};sk.appendChild(d);skEls.push(d)});
+  var skDots=$('#skewDots'), skDotEls=[];
+  sks.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ir para o diferencial '+(k+1));b.onclick=function(){si=k;placeSk();skRestart()};skDots.appendChild(b);skDotEls.push(b)});
   function placeSk(){
     var n=skEls.length;
     skEls.forEach(function(e,k){
@@ -611,9 +613,12 @@ footer .cols{display:flex;gap:60px;flex-wrap:wrap}
       e.style.transform='translate(-50%,-50%) translateX('+(o*68)+'%) translateZ('+(-a*180)+'px) rotateY('+(-o*32)+'deg)';
       e.style.opacity=a>1.5?0:1; e.style.zIndex=10-a; e.style.pointerEvents=a>1.5?'none':'auto';
     });
+    skDotEls.forEach(function(b,k){b.classList.toggle('on',k===si)});
   }
   placeSk();
-  if(!reduce) setInterval(function(){si=(si+1)%sks.length;placeSk()},3800);
+  var skTimer;
+  function skRestart(){clearInterval(skTimer); if(!reduce) skTimer=setInterval(function(){si=(si+1)%sks.length;placeSk()},3800);}
+  skRestart();
 
   // Abas
   var tabsData=[
