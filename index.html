@@ -1,4 +1,9 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1A3A">
 <title>Neurall Consultoria</title>
 <meta name="claude:search" content="Novo site da Neurall Consultoria, consultoria brasileira de marketing e marca. Página de vendas com capa em foto de tela inteira, números da empresa, dores do cliente, o App Neurall, as quatro frentes de serviço, as dez especialidades em cards, depoimentos, dúvidas frequentes e formulário de diagnóstico gratuito pelo WhatsApp.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -57,8 +62,26 @@ button,input,textarea{font:inherit}
 .nav ul a{font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--snow-2);transition:color .2s}
 .nav ul a:hover{color:var(--paper)}
 .nav .btn{min-height:40px;padding:0 16px;font-size:.7rem}
-@media (max-width:940px){.nav ul{display:none}}
-@media (max-width:420px){.logo .w{display:none}}
+.burger{display:none;flex:none;width:46px;height:46px;margin-right:-8px;background:transparent;border:0;cursor:pointer;color:var(--paper);position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .2s,top .25s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){top:22px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:22px;transform:rotate(-45deg)}
+.menu-cta{display:none}
+@media (max-width:940px){
+  .nav .wrap{gap:12px}
+  .nav nav{position:absolute;left:0;right:0;top:100%;display:none;background:var(--night);border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);padding:8px var(--gr) 22px var(--gl);max-height:calc(100svh - var(--navh) - env(safe-area-inset-top,0px));overflow-y:auto;box-shadow:0 24px 40px -20px rgba(0,0,0,.5)}
+  .nav nav.open{display:block}
+  .nav ul{display:grid;gap:0}
+  .nav ul li + li{border-top:1px solid var(--line-dark)}
+  .nav ul a{display:block;padding:17px 2px;font-size:.86rem;color:var(--paper)}
+  .menu-cta{display:inline-flex;margin-top:14px;width:100%;justify-content:center}
+  .top-cta{margin-left:auto}
+  .burger{display:block}
+}
+@media (max-width:640px){.top-cta{display:none}.burger{margin-left:auto}}
+@media (max-width:420px){.logo .w{width:84px}}
 
 /* 1 · CAPA */
 .hero{position:relative;min-height:calc(100svh - var(--navh));display:flex;align-items:flex-end;background:var(--night);color:var(--paper);overflow:hidden}
@@ -288,21 +311,85 @@ footer li a:hover{color:var(--paper)}
   .wa span{display:none}.wa{width:52px;height:52px;padding:0;justify-content:center}
   .qa p{padding-right:0}
 }
-@media (max-width:460px){.stats ul,.fgridf{grid-template-columns:minmax(0,1fr)}.stats li + li{border-top:1px solid var(--line)}}
+
+
+/* MOBILE E TABLET: conforto de leitura e toque */
+@media (max-width:980px){
+  .band{padding-block:clamp(48px,9vw,80px)}
+  .hero{min-height:min(88svh,820px)}
+  .hero > img{object-position:62% 18%}
+  .hero::after{background:linear-gradient(0deg,rgba(12,26,58,.96) 0%,rgba(12,26,58,.82) 38%,rgba(12,26,58,.35) 75%,rgba(12,26,58,.55) 100%)}
+}
+@media (max-width:640px){
+  body{font-size:16px;line-height:1.55}
+  .hero .wrap{padding-block:36px 40px}
+  .hero h1{font-size:clamp(2rem,9.4vw,2.7rem);line-height:1.04;max-width:none;margin-top:16px}
+  .hero p{font-size:1rem;margin-top:16px}
+  .hero .cta{flex-direction:column;align-items:stretch;gap:10px;margin-top:24px}
+  .hero .cta .btn{justify-content:center;width:100%}
+  .btn{min-height:52px;font-size:.72rem;letter-spacing:.08em;line-height:1.2;padding-inline:22px}
+  .h2{font-size:clamp(1.75rem,8vw,2.2rem);line-height:1.06}
+  .eyebrow{font-size:.66rem;letter-spacing:.16em}
+  .stats ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats li{padding:24px 14px 24px 18px}
+  .stats li::before{top:24px;bottom:24px}
+  .stats b{font-size:2.1rem}
+  .stats span{font-size:.64rem;letter-spacing:.08em;line-height:1.35}
+  .stats li:nth-child(n+3){border-top:1px solid var(--line)}
+  .stats li + li{border-top:0}
+  .stats li:nth-child(n+3){border-top:1px solid var(--line)}
+  .where p,.next .lead,.fronts .head p,.skills .head p,.diag .lead,.cost p{font-size:1rem}
+  .where figure{aspect-ratio:4/3}
+  .cells li{padding:22px 20px 24px}
+  .cells p{font-size:1.18rem;margin-top:10px}
+  .cost .h2{font-size:clamp(1.9rem,8.6vw,2.5rem)}
+  .next .grid{gap:32px}
+  .goal{min-height:auto}
+  .goal p{font-size:clamp(1.45rem,6.4vw,1.9rem);line-height:1.18}
+  .front{padding:22px 20px 26px}
+  .front .ico{width:52px;height:52px;border-radius:15px}
+  .front h3{font-size:1.4rem}
+  .front .more{padding-block:12px 4px}
+  .always{padding:20px}
+  .voices .head{align-items:flex-start}
+  .voice{flex-basis:86vw;padding:22px}
+  .qa summary{font-size:1.02rem;padding-block:18px;gap:14px}
+  .reach{gap:16px}
+  .reach .btn{width:100%;justify-content:center}
+  .reachtxt{width:100%;justify-items:stretch}
+  .formbox{padding:22px 18px}
+  .formbox input,.formbox textarea{font-size:16px}
+  .formbox input{min-height:48px}
+  .formbox .btn{white-space:normal;text-align:center;line-height:1.25;padding-block:12px}
+  .track li{width:calc(clamp(120px,34vw,150px) * 1.35)}
+  .brands .h2{font-size:clamp(1.5rem,7vw,2rem)}
+  footer .wrap{padding-block:44px 24px}
+  .legal{flex-direction:column;gap:6px}
+}
+@media (max-width:460px){
+  .fgridf{grid-template-columns:minmax(0,1fr);gap:26px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+</head>
+<body>
+
 
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="Neurall, início"><span class="s"></span><span class="w"></span></a>
-    <nav aria-label="Principal"><ul>
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#app">App Neurall</a></li>
-      <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#clientes">Clientes</a></li>
-      <li><a href="#duvidas">Dúvidas</a></li>
-    </ul></nav>
-    <a class="btn" href="#diagnostico">Agendar diagnóstico <i aria-hidden="true">↗</i></a>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#app">App Neurall</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#clientes">Clientes</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+      <a class="btn menu-cta" href="#diagnostico">Agendar diagnóstico <i aria-hidden="true">↗</i></a>
+    </nav>
+    <a class="btn top-cta" href="#diagnostico">Agendar diagnóstico <i aria-hidden="true">↗</i></a>
+    <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -634,8 +721,17 @@ footer li a:hover{color:var(--paper)}
   $('#vPrev').addEventListener('click',function(){step(-1)});
   $('#vNext').addEventListener('click',function(){step(1)});
   rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+  // menu hambúrguer
+  var bg=$('.burger'), mn=$('#menu');
+  function setMenu(o){mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o?'true':'false');bg.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
+  bg.addEventListener('click',function(){setMenu(!mn.classList.contains('open'))});
+  mn.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  window.addEventListener('resize',function(){if(window.innerWidth>940)setMenu(false)});
   // vídeo do app só toca quando visível
   var v=$('#appVideo');
   if(v&&'IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.2}).observe(v)}
 })();
 </script>
+</body>
+</html>
