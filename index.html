@@ -179,6 +179,31 @@ button,input,textarea{font:inherit}
 .always .eyebrow{color:var(--green)}
 
 
+
+/* DETALHES DAS FRENTES (SPIN) */
+.front .more{background:none;border:0;padding:8px 0 0;cursor:pointer;text-align:left;font-family:inherit}
+.fdlg{width:min(680px,calc(100% - 32px));max-height:calc(100svh - 48px);margin:auto;padding:0;border:0;background:var(--paper);color:var(--night);overflow:hidden}
+.fdlg::backdrop{background:rgba(12,26,58,.72)}
+.fdlg[open]{display:flex;flex-direction:column}
+.fdlg .fhead{position:relative;padding:28px clamp(22px,4vw,40px) 24px;background:var(--night);color:var(--paper)}
+.fdlg .fhead .eyebrow{color:var(--green)}
+.fdlg .fhead h3{margin-top:10px;font-family:var(--f-display);font-weight:700;font-size:clamp(1.35rem,3.4vw,1.8rem);line-height:1.1;letter-spacing:-.02em;padding-right:44px;text-wrap:balance}
+.fdlg .fhead .fwho{margin-top:12px;color:var(--snow);font-size:.98rem}
+.fdlg .fx{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);background:transparent;color:var(--paper);cursor:pointer;font-size:1.3rem;line-height:1}
+.fdlg .fbody{overflow-y:auto;padding:8px clamp(22px,4vw,40px) 8px}
+.fdlg .row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.fdlg .row:last-child{border-bottom:0}
+.fdlg .row b{font-family:var(--f-mono);font-weight:600;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);padding-top:4px}
+.fdlg .row p{color:var(--ink-2)}
+.fdlg .row.last p{color:var(--night);font-weight:500}
+.fdlg .ffoot .btn.line{background:transparent;color:var(--night);box-shadow:inset 0 0 0 1px var(--night)}
+.fdlg .ffoot{display:flex;flex-wrap:wrap;gap:12px;padding:18px clamp(22px,4vw,40px) 22px;border-top:1px solid var(--line);background:var(--bg)}
+@media (max-width:640px){
+  .fdlg{width:100%;max-height:92svh;margin:auto 0 0;border-radius:22px 22px 0 0}
+  .fdlg .row{grid-template-columns:minmax(0,1fr);padding:16px 0}
+  .fdlg .ffoot .btn{width:100%;justify-content:center}
+}
+
 /* 6b · SKILLS */
 .skills{background:var(--bg)}
 .skills .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,5vw,72px);align-items:end}
@@ -512,21 +537,21 @@ footer li a:hover{color:var(--paper)}
         <h3>Gestão completa de marketing digital</h3>
         <p class="who">Para quem quer presença forte nas redes sem tirar tempo do próprio trabalho.</p>
         <p class="txt">Definimos a estratégia e produzimos textos, roteiros, artes e vídeos no tom da sua marca, publicados em mais de 10 redes sociais. Você aprova tudo e acompanha os resultados em tempo real pelo App Neurall, com relatório mensal comparado às metas estabelecidas.</p>
-        <a class="more" href="#diagnostico">Quero esta frente <i aria-hidden="true">↗</i></a>
+        <button class="more" type="button" data-front="1" aria-haspopup="dialog">Quero esta frente <i aria-hidden="true">↗</i></button>
       </article>
       <article class="front">
         <div class="top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15v5M16.5 17.5h5"/></svg></span><span class="eyebrow">Frente 02</span></div>
         <h3>Soluções integradas e automação com IA para marketing</h3>
         <p class="who">Para equipes e empresas que querem produzir mais e modernizar o marketing sem aumentar o quadro.</p>
-        <p class="txt">Diagnosticamos a operação, definimos o que automatizar e o que continua humano e treinamos o time até a rotina rodar com autonomia. Seu time ganha uma super ferramenta que cria, revisa e programa conteúdos na voz da sua marca, com aprovação e dashboards em tempo real no App Neurall.</p>
-        <a class="more" href="#diagnostico">Quero esta frente <i aria-hidden="true">↗</i></a>
+        <p class="txt">Diagnosticamos a operação, definimos o que automatizar e o que continua humano e treinamos o time até a rotina rodar com autonomia. Seu time ganha uma super ferramenta que cria, revisa e programa conteúdos na voz da sua marca, com aprovação e dashboards no App Neurall.</p>
+        <button class="more" type="button" data-front="2" aria-haspopup="dialog">Quero esta frente <i aria-hidden="true">↗</i></button>
       </article>
       <article class="front">
         <div class="top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l1.4 1.4L12 7.8M8 15l1.4 1.4L12 13.8M14.5 9.5H17M14.5 15.5H17"/></svg></span><span class="eyebrow">Frente 03</span></div>
         <h3>Execução de planejamentos de marketing</h3>
         <p class="who">Para quem já tem o plano e precisa de quem o execute.</p>
         <p class="txt">Desdobramos o planejamento em calendário, entregas e metas, produzimos e publicamos conforme o plano, com pontos de controle periódicos, e prestamos contas do planejado × realizado.</p>
-        <a class="more" href="#diagnostico">Quero esta frente <i aria-hidden="true">↗</i></a>
+        <button class="more" type="button" data-front="3" aria-haspopup="dialog">Quero esta frente <i aria-hidden="true">↗</i></button>
       </article>
     </div>
     <div class="always"><span class="eyebrow">Ao longo do contrato</span><p>Participação nas decisões de marketing, reunião mensal de resultados com a diretoria e ajuste de rota sempre que os dados pedirem.</p></div>
@@ -691,6 +716,12 @@ footer li a:hover{color:var(--paper)}
 <a class="wa" href="https://wa.me/5571981542176" target="_blank" rel="noopener" aria-label="Falar com a Neurall no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.4-4.6A8.4 8.4 0 1 1 20.5 11.6z"/></svg><span>WhatsApp</span></a>
 <a id="waGo" target="_blank" rel="noopener" hidden></a>
 
+<dialog class="fdlg" id="fdlg" aria-labelledby="fdTitle">
+  <div class="fhead"><span class="eyebrow" id="fdNum"></span><h3 id="fdTitle"></h3><p class="fwho" id="fdWho"></p><button class="fx" type="button" id="fdClose" aria-label="Fechar">×</button></div>
+  <div class="fbody" id="fdBody"></div>
+  <div class="ffoot"><a class="btn" id="fdGo" href="#diagnostico">Pedir diagnóstico desta frente <i aria-hidden="true">↗</i></a><button class="btn line" type="button" id="fdClose2">Voltar</button></div>
+</dialog>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function(){
@@ -722,6 +753,43 @@ footer li a:hover{color:var(--paper)}
   mn.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
   window.addEventListener('resize',function(){if(window.innerWidth>940)setMenu(false)});
+  // detalhes das frentes (SPIN)
+  var F={
+   1:{t:'Gestão completa de marketing digital',w:'Para quem quer presença forte nas redes sem tirar tempo do próprio trabalho.',
+      s:'Você sabe que precisa estar presente nas redes, mas o seu tempo é o da sua profissão ou da sua empresa. O marketing acaba entrando nas brechas da agenda.',
+      p:'Sem rotina fixa, o conteúdo sai quando sobra tempo. A presença oscila, a mensagem muda de tom e ninguém sabe dizer quais publicações trouxeram resultado.',
+      i:'Cada semana sem publicar é audiência que esfria e espaço que o concorrente ocupa. O seu tempo vira revisão e correção, em vez de atender clientes e fechar negócios.',
+      n:'A Neurall assume o marketing de ponta a ponta: estratégia, textos, roteiros, artes e vídeos no tom da sua marca, publicados em mais de 10 redes sociais. Você aprova tudo e acompanha os resultados pelo App Neurall, com relatório mensal comparado às metas.'},
+   2:{t:'Soluções integradas e automação com IA para marketing',w:'Para equipes e empresas que querem produzir mais e modernizar o marketing sem aumentar o quadro.',
+      s:'Você tem uma equipe de marketing, interna ou terceirizada, e a demanda de conteúdo só cresce. Parte do time já usa ferramentas de IA, mas cada pessoa por conta própria.',
+      p:'O tempo vai para tarefas repetitivas: adaptar formatos, revisar, programar posts, montar relatórios. Sobra pouco para estratégia, e o padrão da marca varia de uma peça para outra.',
+      i:'A equipe trabalha no limite, o custo por entrega sobe e a diretoria recebe números atrasados. Contratar mais gente resolve por pouco tempo e pesa no orçamento.',
+      n:'Diagnosticamos a operação, definimos o que automatizar e o que continua humano e treinamos o time até a rotina rodar com autonomia. As ferramentas ficam configuradas com a voz da sua marca, e aprovação e dashboards ficam no App Neurall.'},
+   3:{t:'Execução de planejamentos de marketing',w:'Para quem já tem o plano e precisa de quem o execute.',
+      s:'Você já tem um planejamento pronto, feito por você, por uma consultoria ou por uma agência. A estratégia existe no papel.',
+      p:'Falta quem transforme o plano em calendário, produção e publicação, e quem cobre o prazo. O plano fica na gaveta ou é executado pela metade.',
+      i:'O investimento em planejar não vira resultado. As metas vencem sem terem sido testadas, e na próxima revisão ninguém sabe o que funcionou, porque o plano nunca rodou por completo.',
+      n:'Desdobramos o planejamento em calendário, entregas e metas, produzimos e publicamos conforme o plano, com pontos de controle periódicos. Você enxerga o planejado contra o realizado e ajusta a rota com dados.'}
+  };
+  var dlg=$('#fdlg'), cur=0;
+  function row(l,t,c){return '<div class="row'+(c||'')+'"><b>'+l+'</b><p>'+t+'</p></div>'}
+  function openF(n){
+    var f=F[n]; if(!f||!dlg||!dlg.showModal)return; cur=n;
+    $('#fdNum').textContent='Frente 0'+n; $('#fdTitle').textContent=f.t; $('#fdWho').textContent=f.w;
+    $('#fdBody').innerHTML=row('Situação',f.s)+row('Problema',f.p)+row('Implicação',f.i)+row('Como resolvemos',f.n,' last');
+    $('#fdBody').scrollTop=0; dlg.showModal(); document.documentElement.style.overflow='hidden';
+  }
+  function closeF(){if(dlg.open)dlg.close()}
+  document.querySelectorAll('[data-front]').forEach(function(b){b.addEventListener('click',function(){openF(+b.getAttribute('data-front'))})});
+  if(dlg){
+    dlg.addEventListener('close',function(){document.documentElement.style.overflow=''});
+    $('#fdClose').addEventListener('click',closeF); $('#fdClose2').addEventListener('click',closeF);
+    dlg.addEventListener('click',function(e){if(e.target===dlg)closeF()});
+    $('#fdGo').addEventListener('click',function(e){
+      var m=$('#lfMsg'); if(m&&cur&&!m.value.trim())m.value='Tenho interesse na frente: '+F[cur].t+'.';
+      closeF();
+    });
+  }
   // vídeo do app só toca quando visível
   var v=$('#appVideo');
   if(v&&'IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.2}).observe(v)}
