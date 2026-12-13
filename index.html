@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C1A3A">
 <title>Neurall Consultoria</title>
-<meta name="claude:search" content="Novo site da Neurall Consultoria, consultoria brasileira de marketing e marca. Página de vendas com capa em foto de tela inteira, números da empresa, dores do cliente, o App Neurall, as quatro frentes de serviço, as dez especialidades em cards, depoimentos, dúvidas frequentes e formulário de diagnóstico gratuito pelo WhatsApp.">
+<meta name="claude:search" content="Novo site da Neurall Consultoria, consultoria brasileira de marketing e marca. Página de vendas com capa em foto de tela inteira, números da empresa, dores do cliente, o App Neurall, as três frentes de serviço, as dez especialidades em cards, depoimentos, dúvidas frequentes e formulário de diagnóstico gratuito pelo WhatsApp.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Neurall Consultoria: estratégia, conteúdo e resultados para profissionais e empresas. Gestão de marketing digital, soluções com IA, automação e execução.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
@@ -159,10 +159,9 @@ button,input,textarea{font:inherit}
 .fronts .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,5vw,72px);align-items:end}
 .fronts .h2{margin-top:16px}
 .fronts .head p{color:var(--ink-2);font-size:1.08rem;max-width:44ch}
-.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(28px,4vw,52px);border:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,52px);border:1px solid var(--line)}
 .front{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(24px,3.2vw,44px);min-width:0;background:var(--paper);transition:background .25s}
-.front:nth-child(even){border-left:1px solid var(--line)}
-.front:nth-child(n+3){border-top:1px solid var(--line)}
+.front + .front{border-left:1px solid var(--line)}
 .front::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--leaf);transition:width .4s ease}
 .front:hover{background:var(--bg)}
 .front:hover::before{width:100%}
@@ -301,6 +300,8 @@ footer li a:hover{color:var(--paper)}
   .cost > img{width:100%;opacity:.16}
   .cost::after{background:rgba(12,26,58,.55)}
   .fgridf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .front + .front{border-left:0;border-top:1px solid var(--line)}
 }
 @media (max-width:640px){
   .fgrid,.cells{grid-template-columns:minmax(0,1fr)}
@@ -404,7 +405,7 @@ footer li a:hover{color:var(--paper)}
     <p>Gestão, soluções com IA, automação e execução para profissionais e empresas que querem crescer com previsibilidade.</p>
     <div class="cta">
       <a class="btn" href="#diagnostico">Quero meu diagnóstico gratuito <i aria-hidden="true">↗</i></a>
-      <a class="btn line" href="#servicos">Conheça as quatro frentes</a>
+      <a class="btn line" href="#servicos">Conheça as três frentes</a>
     </div>
   </div>
 </section>
@@ -502,7 +503,7 @@ footer li a:hover{color:var(--paper)}
 <section class="fronts band" id="servicos">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow">Serviços</span><h2 class="h2">A Neurall em quatro frentes</h2></div>
+      <div><span class="eyebrow">Serviços</span><h2 class="h2">A Neurall em três frentes</h2></div>
       <p>Você contrata uma, algumas ou todas, conforme o momento da sua empresa.</p>
     </div>
     <div class="fgrid">
@@ -515,20 +516,13 @@ footer li a:hover{color:var(--paper)}
       </article>
       <article class="front">
         <div class="top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15v5M16.5 17.5h5"/></svg></span><span class="eyebrow">Frente 02</span></div>
-        <h3>Soluções integradas com IA para setores de marketing</h3>
-        <p class="who">Para equipes de marketing que precisam produzir mais sem aumentar o quadro.</p>
-        <p class="txt">Seu time ganha uma super ferramenta que analisa dados, cria textos, imagens e vídeos, revisa e programa nas redes sociais, configurada com a voz e os padrões da sua marca. Criação, aprovação e dashboards em tempo real para a diretoria ficam em um só lugar: o App Neurall.</p>
+        <h3>Soluções integradas e automação com IA para marketing</h3>
+        <p class="who">Para equipes e empresas que querem produzir mais e modernizar o marketing sem aumentar o quadro.</p>
+        <p class="txt">Diagnosticamos a operação, definimos o que automatizar e o que continua humano e treinamos o time até a rotina rodar com autonomia. Seu time ganha uma super ferramenta que cria, revisa e programa conteúdos na voz da sua marca, com aprovação e dashboards em tempo real no App Neurall.</p>
         <a class="more" href="#diagnostico">Quero esta frente <i aria-hidden="true">↗</i></a>
       </article>
       <article class="front">
-        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/><path d="M6.5 10v4a3.5 3.5 0 0 0 3.5 3.5h4"/><path d="M12 15.5l2 2-2 2"/></svg></span><span class="eyebrow">Frente 03</span></div>
-        <h3>Consultoria para automação de setores de marketing com IA</h3>
-        <p class="who">Para empresas que querem modernizar o marketing e não sabem por onde começar.</p>
-        <p class="txt">Diagnosticamos a operação atual, definindo o que automatizar e o que deve continuar humano, desenhamos os novos processos e acompanhamos a implantação até a rotina rodar com autonomia, treinando o time na prática do dia a dia.</p>
-        <a class="more" href="#diagnostico">Quero esta frente <i aria-hidden="true">↗</i></a>
-      </article>
-      <article class="front">
-        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l1.4 1.4L12 7.8M8 15l1.4 1.4L12 13.8M14.5 9.5H17M14.5 15.5H17"/></svg></span><span class="eyebrow">Frente 04</span></div>
+        <div class="top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l1.4 1.4L12 7.8M8 15l1.4 1.4L12 13.8M14.5 9.5H17M14.5 15.5H17"/></svg></span><span class="eyebrow">Frente 03</span></div>
         <h3>Execução de planejamentos de marketing</h3>
         <p class="who">Para quem já tem o plano e precisa de quem o execute.</p>
         <p class="txt">Desdobramos o planejamento em calendário, entregas e metas, produzimos e publicamos conforme o plano, com pontos de controle periódicos, e prestamos contas do planejado × realizado.</p>
@@ -687,7 +681,7 @@ footer li a:hover{color:var(--paper)}
         </div>
       </div>
       <div><h4>Navegação</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#app">App Neurall</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#clientes">Clientes</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
-      <div><h4>Frentes</h4><ul><li><a href="#servicos">Gestão de marketing digital</a></li><li><a href="#servicos">Soluções com IA</a></li><li><a href="#servicos">Automação com IA</a></li><li><a href="#servicos">Execução de planejamentos</a></li></ul></div>
+      <div><h4>Frentes</h4><ul><li><a href="#servicos">Gestão de marketing digital</a></li><li><a href="#servicos">Soluções e automação com IA</a></li><li><a href="#servicos">Execução de planejamentos</a></li></ul></div>
       <div><h4>Contato</h4><ul><li>urpia@neurallconsultoria.com.br</li><li><a href="https://wa.me/5571981542176" target="_blank" rel="noopener">WhatsApp (71) 98154-2176</a></li><li><a href="#diagnostico">Agendar diagnóstico</a></li></ul></div>
     </div>
     <div class="legal"><span>Neurall. Startup do Grupo OHB e da Shiva Digital.</span><span>© 2026 Neurall Consultoria</span></div>
