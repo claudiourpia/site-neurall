@@ -684,7 +684,7 @@ footer li a:hover{color:var(--paper)}
       </div>
       <label for="lfMsg">Conte rapidamente seu objetivo<textarea id="lfMsg" rows="3"></textarea></label>
       <button class="btn" type="submit">Quero meu diagnóstico gratuito <i aria-hidden="true">↗</i></button>
-      <small>Ao enviar, abrimos o WhatsApp com a sua mensagem pronta para a equipe da Neurall.</small>
+      <small>Ao enviar, abrimos o WhatsApp com a sua mensagem pronta e você autoriza a Neurall a entrar em contato por telefone, WhatsApp e e-mail sobre o seu diagnóstico, e a tratar seus dados para essa finalidade (LGPD).</small>
     </form>
   </div>
 </section>
@@ -737,6 +737,14 @@ footer li a:hover{color:var(--paper)}
     if(g('lfArea'))t+='\nÁrea: '+g('lfArea');
     if(g('lfInsta'))t+='\nInstagram: '+g('lfInsta');
     if(g('lfMsg'))t+='\nObjetivo: '+g('lfMsg');
+    // cópia do pedido para o CRM Neurall (se falhar, o WhatsApp abre do mesmo jeito)
+    try{
+      fetch('https://www.neurallcrm.com.br/api/captar/cfc832872d264bf785d322535d03ff83a26c1e7984d2463e83f9e67fae4d8e4f',{
+        method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
+        body:JSON.stringify({nome:g('lfNome'),contato:g('lfContato'),interesse:g('lfMsg').slice(0,120),consentimento:true,
+          respostas:{'Área de atuação':g('lfArea'),'Instagram':g('lfInsta'),'Objetivo':g('lfMsg')}})
+      }).catch(function(){});
+    }catch(err){}
     go.href='https://wa.me/5571981542176?text='+encodeURIComponent(t);
     go.click();
   });
